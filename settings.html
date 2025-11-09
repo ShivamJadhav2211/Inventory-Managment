@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - NutriSmart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🍎</div>
+                <div class="logo-text">
+                    <span class="logo-name">NutriSmart</span>
+                    <span class="logo-tagline">Smart Nutrition</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="fridge-inventory.html"><i class="fas fa-utensils"></i> Fridge Inventory</a></li>
+                    <li><a href="meal-planner.html"><i class="fas fa-calendar-alt"></i> Meal Planner</a></li>
+                    <li><a href="grocery-list.html"><i class="fas fa-shopping-cart"></i> Grocery List</a></li>
+                    <li><a href="health-assessment.html"><i class="fas fa-heartbeat"></i> Health Assessment</a></li>
+                    <li class="active"><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">U</div>
+                <div class="email">user@email.com</div>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header>
+                <div>Settings</div>
+                <div class="date" id="date"></div>
+            </header>
+            <section class="settings">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Profile Settings</h2>
+                    </div>
+                    <form class="settings-form" id="profileSettingsForm" autocomplete="off">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" autocomplete="new-password">
+                        </div>
+                        <button class="btn" id="saveProfile" type="submit">Save Profile</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Preferences</h2>
+                    </div>
+                    <form class="settings-form" id="preferencesForm">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="darkMode">
+                                Dark Mode
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="aiFeatures" checked>
+                                Enable AI Features
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="aiGrocerySuggestions" checked>
+                                AI-Suggested Grocery List
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="autoAddGrocery">
+                                Auto-add missing items to grocery list
+                            </label>
+                        </div>
+                        <button class="btn" id="savePreferences" type="submit">Save Preferences</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Notification Settings</h2>
+                    </div>
+                    <form class="settings-form" id="notificationSettingsForm">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="expiryNotifications" checked>
+                                Expiry Notifications
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="mealReminders" checked>
+                                Meal Reminders
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="healthTips" checked>
+                                Health Tips
+                            </label>
+                        </div>
+                        <button class="btn" id="saveNotifications" type="submit">Save Notifications</button>
+                    </form>
+                </div>
+                <div id="settingsFeedback" style="margin-top:1.5rem; text-align:center; color:var(--success-color); display:none; font-weight:600;">Settings saved!</div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script src="settings.js"></script>
+    <!-- Funky Floating Chatbot -->
+    <div id="funkyChatbotBtn" class="funky-chatbot-btn" aria-label="Open FunkyBot Chat">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="15" fill="#FF6B6B" stroke="#22223B" stroke-width="2"/>
+            <ellipse cx="16" cy="12" rx="7" ry="8" fill="#fff"/>
+            <ellipse cx="16" cy="16" rx="12" ry="12" fill="#FF6B6B"/>
+            <ellipse cx="13" cy="15" rx="2" ry="2.5" fill="#fff"/>
+            <ellipse cx="19" cy="15" rx="2" ry="2.5" fill="#fff"/>
+            <ellipse cx="13" cy="15" rx="1" ry="1.2" fill="#22223B"/>
+            <ellipse cx="19" cy="15" rx="1" ry="1.2" fill="#22223B"/>
+            <path d="M13 20 Q16 23 19 20" stroke="#22223B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <rect x="15" y="5" width="2" height="6" rx="1" fill="#6BCB77"/>
+        </svg>
+    </div>
+    <div id="funkyChatbotWindow" class="funky-chatbot-window" style="display:none;">
+        <div class="funky-chatbot-header">FunkyBot <span id="closeFunkyChatbot" style="float:right;cursor:pointer;">✖️</span></div>
+        <div class="funky-chatbot-messages" id="funkyChatbotMessages">
+            <div class="funky-chatbot-msg bot">👋 Hi! I'm FunkyBot. Ask me about your nutrition, groceries, or meal plan!</div>
+        </div>
+        <form id="funkyChatbotForm" class="funky-chatbot-form">
+            <input type="text" id="funkyChatbotInput" placeholder="Type your question..." autocomplete="off" />
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    <script src="funky-chatbot.js"></script>
+</body>
+</html> 

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Assessment - NutriSmart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🍎</div>
+                <div class="logo-text">
+                    <span class="logo-name">NutriSmart</span>
+                    <span class="logo-tagline">Smart Nutrition</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="fridge-inventory.html"><i class="fas fa-utensils"></i> Fridge Inventory</a></li>
+                    <li><a href="meal-planner.html"><i class="fas fa-calendar-alt"></i> Meal Planner</a></li>
+                    <li><a href="grocery-list.html"><i class="fas fa-shopping-cart"></i> Grocery List</a></li>
+                    <li class="active"><a href="health-assessment.html"><i class="fas fa-heartbeat"></i> Health Assessment</a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">U</div>
+                <div class="email">user@email.com</div>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header>
+                <div>Health Assessment</div>
+                <div class="date" id="date"></div>
+            </header>
+            <section class="health-assessment">
+                <form id="healthForm" autocomplete="off">
+                    <div class="card">
+                        <h2>Personal Information</h2>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" min="10" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" min="100" max="250" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" min="30" max="250" step="0.1" required>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2>Activity & Goals</h2>
+                        <div class="form-group">
+                            <label for="activity">Activity Level</label>
+                            <select id="activity" required>
+                                <option value="sedentary">Sedentary (little or no exercise)</option>
+                                <option value="light">Lightly Active (1-3 days/week)</option>
+                                <option value="moderate">Moderately Active (3-5 days/week)</option>
+                                <option value="very">Very Active (6-7 days/week)</option>
+                                <option value="extra">Extra Active (hard exercise & physical job)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Health Goal</label>
+                            <select id="goal" required>
+                                <option value="maintain">Maintain Weight</option>
+                                <option value="lose">Lose Weight</option>
+                                <option value="gain">Gain Muscle</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2>Diet & Preferences</h2>
+                        <div class="form-group">
+                            <label>Dietary Preference</label>
+                            <select id="diet">
+                                <option value="none">No Preference</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                                <option value="pescatarian">Pescatarian</option>
+                                <option value="keto">Ketogenic</option>
+                                <option value="paleo">Paleo</option>
+                                <option value="mediterranean">Mediterranean</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Allergies & Intolerances</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="allergy" value="gluten"> Gluten</label>
+                                <label><input type="checkbox" name="allergy" value="dairy"> Dairy</label>
+                                <label><input type="checkbox" name="allergy" value="nuts"> Tree Nuts</label>
+                                <label><input type="checkbox" name="allergy" value="shellfish"> Shellfish</label>
+                                <label><input type="checkbox" name="allergy" value="eggs"> Eggs</label>
+                                <label><input type="checkbox" name="allergy" value="soy"> Soy</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2>Health Conditions</h2>
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="condition" value="diabetes"> Diabetes</label>
+                                <label><input type="checkbox" name="condition" value="hypertension"> Hypertension</label>
+                                <label><input type="checkbox" name="condition" value="heart"> Heart Disease</label>
+                                <label><input type="checkbox" name="condition" value="celiac"> Celiac Disease</label>
+                                <label><input type="checkbox" name="condition" value="thyroid"> Thyroid Issues</label>
+                                <label><input type="checkbox" name="condition" value="cholesterol"> High Cholesterol</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" style="text-align:center;">
+                        <button type="submit" class="btn">Save & Update Profile</button>
+                    </div>
+                </form>
+                <div id="resultsSection" style="display:none;">
+                    <div class="card">
+                        <h2>Your Health Summary</h2>
+                        <div id="summaryResults"></div>
+                    </div>
+                    <div class="card">
+                        <h2>Recommendations</h2>
+                        <div id="recommendations"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script src="health-assessment.js"></script>
+    <!-- Funky Floating Chatbot -->
+    <div id="funkyChatbotBtn" class="funky-chatbot-btn" aria-label="Open FunkyBot Chat">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="15" fill="#FF6B6B" stroke="#22223B" stroke-width="2"/>
+            <ellipse cx="16" cy="12" rx="7" ry="8" fill="#fff"/>
+            <ellipse cx="16" cy="16" rx="12" ry="12" fill="#FF6B6B"/>
+            <ellipse cx="13" cy="15" rx="2" ry="2.5" fill="#fff"/>
+            <ellipse cx="19" cy="15" rx="2" ry="2.5" fill="#fff"/>
+            <ellipse cx="13" cy="15" rx="1" ry="1.2" fill="#22223B"/>
+            <ellipse cx="19" cy="15" rx="1" ry="1.2" fill="#22223B"/>
+            <path d="M13 20 Q16 23 19 20" stroke="#22223B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <rect x="15" y="5" width="2" height="6" rx="1" fill="#6BCB77"/>
+        </svg>
+    </div>
+    <div id="funkyChatbotWindow" class="funky-chatbot-window" style="display:none;">
+        <div class="funky-chatbot-header">FunkyBot <span id="closeFunkyChatbot" style="float:right;cursor:pointer;">✖️</span></div>
+        <div class="funky-chatbot-messages" id="funkyChatbotMessages">
+            <div class="funky-chatbot-msg bot">👋 Hi! I'm FunkyBot. Ask me about your nutrition, groceries, or meal plan!</div>
+        </div>
+        <form id="funkyChatbotForm" class="funky-chatbot-form">
+            <input type="text" id="funkyChatbotInput" placeholder="Type your question..." autocomplete="off" />
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    <script src="funky-chatbot.js"></script>
+</body>
+</html> 
